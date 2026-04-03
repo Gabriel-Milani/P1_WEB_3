@@ -1,0 +1,452 @@
+{
+  "info": {
+    "_postman_id": "9f5d5f67-9727-4ebf-b3e7-2f4287b3637f",
+    "name": "E-commerce Microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colecao para demonstracao academica de um e-commerce com microsservicos em FastAPI."
+  },
+  "variable": [
+    {
+      "key": "product_base_url",
+      "value": "http://127.0.0.1:8001"
+    },
+    {
+      "key": "user_base_url",
+      "value": "http://127.0.0.1:8002"
+    },
+    {
+      "key": "order_base_url",
+      "value": "http://127.0.0.1:8003"
+    },
+    {
+      "key": "inventory_base_url",
+      "value": "http://127.0.0.1:8004"
+    },
+    {
+      "key": "payment_base_url",
+      "value": "http://127.0.0.1:8005"
+    }
+  ],
+  "item": [
+    {
+      "name": "Product Service",
+      "item": [
+        {
+          "name": "Criacao de Produto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Notebook Gamer\",\n  \"description\": \"Notebook com placa de video dedicada\",\n  \"price\": 4500.0,\n  \"category\": \"Informatica\"\n}"
+            },
+            "url": {
+              "raw": "{{product_base_url}}/products",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consulta de Produto",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{product_base_url}}/products/1",
+              "host": [
+                "{{product_base_url}}"
+              ],
+              "path": [
+                "products",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Service",
+      "item": [
+        {
+          "name": "Criacao de Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Joao Silva\",\n  \"email\": \"joao@email.com\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": {
+              "raw": "{{user_base_url}}/users",
+              "host": [
+                "{{user_base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consulta de Usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{user_base_url}}/users/1",
+              "host": [
+                "{{user_base_url}}"
+              ],
+              "path": [
+                "users",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Inventory Service",
+      "item": [
+        {
+          "name": "Atualizacao de Estoque",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 10\n}"
+            },
+            "url": {
+              "raw": "{{inventory_base_url}}/inventory/1",
+              "host": [
+                "{{inventory_base_url}}"
+              ],
+              "path": [
+                "inventory",
+                "1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consulta de Estoque",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{inventory_base_url}}/inventory/1",
+              "host": [
+                "{{inventory_base_url}}"
+              ],
+              "path": [
+                "inventory",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Service",
+      "item": [
+        {
+          "name": "Processamento de Pagamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": 999,\n  \"amount\": 9000.0\n}"
+            },
+            "url": {
+              "raw": "{{payment_base_url}}/payments",
+              "host": [
+                "{{payment_base_url}}"
+              ],
+              "path": [
+                "payments"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Service",
+      "item": [
+        {
+          "name": "Criacao de Pedido",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": 1,\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{order_base_url}}/orders",
+              "host": [
+                "{{order_base_url}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Consulta de Status do Pedido",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{order_base_url}}/orders/1",
+              "host": [
+                "{{order_base_url}}"
+              ],
+              "path": [
+                "orders",
+                "1"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fluxo Completo",
+      "item": [
+        {
+          "name": "Cenario 1 - Sucesso",
+          "item": [
+            {
+              "name": "Cadastrar Produto",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Notebook Gamer\",\n  \"description\": \"Notebook com placa de video dedicada\",\n  \"price\": 4500.0,\n  \"category\": \"Informatica\"\n}"
+                },
+                "url": {
+                  "raw": "{{product_base_url}}/products",
+                  "host": [
+                    "{{product_base_url}}"
+                  ],
+                  "path": [
+                    "products"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Cadastrar Usuario",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Joao Silva\",\n  \"email\": \"joao@email.com\",\n  \"password\": \"123456\"\n}"
+                },
+                "url": {
+                  "raw": "{{user_base_url}}/users",
+                  "host": [
+                    "{{user_base_url}}"
+                  ],
+                  "path": [
+                    "users"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Configurar Estoque Suficiente",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quantity\": 10\n}"
+                },
+                "url": {
+                  "raw": "{{inventory_base_url}}/inventory/1",
+                  "host": [
+                    "{{inventory_base_url}}"
+                  ],
+                  "path": [
+                    "inventory",
+                    "1"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Consultar Estoque",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{inventory_base_url}}/inventory/1",
+                  "host": [
+                    "{{inventory_base_url}}"
+                  ],
+                  "path": [
+                    "inventory",
+                    "1"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Criar Pedido",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"user_id\": 1,\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{order_base_url}}/orders",
+                  "host": [
+                    "{{order_base_url}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Consultar Pedido Final",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{order_base_url}}/orders/1",
+                  "host": [
+                    "{{order_base_url}}"
+                  ],
+                  "path": [
+                    "orders",
+                    "1"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cenario 2 - Falha Controlada",
+          "item": [
+            {
+              "name": "Configurar Estoque Insuficiente",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"quantity\": 1\n}"
+                },
+                "url": {
+                  "raw": "{{inventory_base_url}}/inventory/1",
+                  "host": [
+                    "{{inventory_base_url}}"
+                  ],
+                  "path": [
+                    "inventory",
+                    "1"
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Tentar Criar Pedido Sem Estoque",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"user_id\": 1,\n  \"items\": [\n    {\n      \"product_id\": 1,\n      \"quantity\": 2\n    }\n  ]\n}"
+                },
+                "url": {
+                  "raw": "{{order_base_url}}/orders",
+                  "host": [
+                    "{{order_base_url}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
