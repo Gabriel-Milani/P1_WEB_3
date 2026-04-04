@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}NovaMercato | Conta{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <p class="eyebrow">Conta</p>
+    <h1>Entre para acessar seu carrinho e concluir compras.</h1>
+</section>
+
+<section class="account-layout">
+    <article class="panel-card">
+        <div class="section-heading">
+            <p class="eyebrow">Login</p>
+            <h2>Ja tenho conta</h2>
+        </div>
+        <form action="/account/login" method="post" class="form-grid">
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <button type="submit">Entrar</button>
+        </form>
+    </article>
+
+    <article class="panel-card">
+        <div class="section-heading">
+            <p class="eyebrow">Cadastro</p>
+            <h2>Criar nova conta</h2>
+        </div>
+        <form action="/account/register" method="post" class="form-grid">
+            <input type="text" name="name" placeholder="Nome completo" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Senha" required>
+            <button type="submit">Criar conta</button>
+        </form>
+    </article>
+</section>
+{% endblock %}

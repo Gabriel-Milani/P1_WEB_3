@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}NovaMercato | Checkout{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <p class="eyebrow">Checkout</p>
+    <h1>Finalize o pedido com seus dados e o cartao de pagamento.</h1>
+</section>
+
+<section class="checkout-layout">
+    <article class="panel-card">
+        <div class="section-heading">
+            <h2>Pagamento</h2>
+        </div>
+        <div class="buyer-summary">
+            <strong>{{ current_user.name }}</strong>
+            <span>{{ current_user.email }}</span>
+        </div>
+        <form action="/checkout" method="post" class="form-grid">
+            <input type="text" name="card_holder" placeholder="Nome impresso no cartao" required>
+            <input type="text" name="card_number" placeholder="Numero do cartao" required>
+            <div class="triple-grid">
+                <input type="number" name="expiry_month" placeholder="Mes" min="1" max="12" required>
+                <input type="number" name="expiry_year" placeholder="Ano" min="2024" max="2100" required>
+                <input type="text" name="cvv" placeholder="CVV" required>
+            </div>
+            <button type="submit">Pagar agora</button>
+        </form>
+        <p class="helper-copy">Cartao de teste recusado: <code>4000000000000002</code>. Um cartao com numero valido no algoritmo de Luhn tende a ser aprovado.</p>
+    </article>
+
+    <aside class="summary-card">
+        <p class="eyebrow">Resumo do pedido</p>
+        <h2>{{ cart_items|length }} item(ns)</h2>
+        <div class="stack-list compact">
+            {% for item in cart_items %}
+            <div class="list-row">
+                <div>
+                    <strong>{{ item.product.name }}</strong>
+                    <span>{{ item.quantity }} x R$ {{ '%.2f'|format(item.product.price) }}</span>
+                </div>
+                <strong>R$ {{ '%.2f'|format(item.subtotal) }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+        <strong class="summary-card__total">R$ {{ '%.2f'|format(cart_total) }}</strong>
+    </aside>
+</section>
+{% endblock %}

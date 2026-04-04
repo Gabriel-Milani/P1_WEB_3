@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}NovaMercato | Pedido{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <p class="eyebrow">Pedido</p>
+    <h1>Acompanhe o resultado da sua compra.</h1>
+</section>
+
+<section class="confirmation-layout">
+    <article class="panel-card">
+        {% if order_missing %}
+        <h2>Pedido nao encontrado</h2>
+        <p>O pedido solicitado nao esta disponivel no momento.</p>
+        {% else %}
+        <div class="confirmation-status {% if order.status == 'PAGO' %}is-success{% else %}is-error{% endif %}">
+            <span>Status do pedido</span>
+            <strong>{{ order.status }}</strong>
+        </div>
+        <h2>Pedido #{{ order.id }}</h2>
+        <p>Total: R$ {{ '%.2f'|format(order.total_value) }}</p>
+        <div class="stack-list compact">
+            {% for item in order["items"] %}
+            <div class="list-row">
+                <div>
+                    <strong>Produto #{{ item.product_id }}</strong>
+                    <span>{{ item.quantity }} unidade(s)</span>
+                </div>
+                <strong>R$ {{ '%.2f'|format(item.price) }}</strong>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <div class="hero-store__actions top-gap">
+            <a class="button-link primary" href="/">Voltar para a loja</a>
+            <a class="button-link ghost-link" href="/cart">Abrir carrinho</a>
+        </div>
+    </article>
+</section>
+{% endblock %}

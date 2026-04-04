@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}NovaMercato | Loja{% endblock %}
+
+{% block content %}
+<section class="hero-store">
+    <div class="hero-store__copy">
+        <p class="eyebrow">Loja online funcional</p>
+        <h1>Produtos reais, carrinho real e checkout com validacao de cartao.</h1>
+        <p class="lead">
+            Cadastre itens, atualize estoque e navegue pela loja como um cliente final.
+            O fluxo de compra cria usuario, monta pedido e valida a transacao com o cartao informado.
+        </p>
+        <div class="hero-store__actions">
+            <a class="button-link primary" href="#produtos">Comprar agora</a>
+            <a class="button-link ghost-link" href="/admin/products">Cadastrar produtos</a>
+        </div>
+    </div>
+    <div class="hero-store__panel">
+        <div class="glass-metric">
+            <span class="metric-label">Produtos publicados</span>
+            <strong>{{ all_products|length }}</strong>
+        </div>
+        <div class="glass-metric">
+            <span class="metric-label">Categorias</span>
+            <strong>{{ categories|length }}</strong>
+        </div>
+        <div class="glass-metric">
+            <span class="metric-label">Fluxo</span>
+            <strong>Carrinho + checkout + pedido</strong>
+        </div>
+    </div>
+</section>
+
+<section class="section-band">
+    <div class="section-heading">
+        <p class="eyebrow">Catalogo</p>
+        <h2>Explore os produtos da loja</h2>
+    </div>
+
+    <div class="product-grid" id="produtos">
+        {% if all_products %}
+            {% for product in all_products %}
+            <article class="product-card product-card--{{ product.accent }}">
+                <div class="product-card__visual">
+                    <span>{{ product.category }}</span>
+                </div>
+                <div class="product-card__body">
+                    <h3>{{ product.name }}</h3>
+                    <p>{{ product.description }}</p>
+                    <div class="product-card__meta">
+                        <strong>R$ {{ '%.2f'|format(product.price) }}</strong>
+                        <span>{% if product.inventory > 0 %}{{ product.inventory }} em estoque{% else %}Sem estoque{% endif %}</span>
+                    </div>
+                    <form action="/cart/add" method="post" class="card-form-inline">
+                        <input type="hidden" name="product_id" value="{{ product.id }}">
+                        <input type="number" name="quantity" value="1" min="1" max="{{ product.inventory if product.inventory > 0 else 1 }}">
+                        <button type="submit" {% if product.inventory <= 0 %}disabled{% endif %}>
+                            {% if product.inventory > 0 %}Adicionar ao carrinho{% else %}Indisponivel{% endif %}
+                        </button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+        {% else %}
+        <article class="empty-panel">
+            <h3>Nenhum produto publicado ainda</h3>
+            <p>Cadastre o primeiro item em <a href="/admin/products">Cadastro de produtos</a>.</p>
+        </article>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

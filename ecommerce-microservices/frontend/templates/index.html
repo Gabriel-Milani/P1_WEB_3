@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaMercato Commerce OS</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-shell">
+            <header class="topbar">
+                <div>
+                    <p class="brand-kicker">NovaMercato</p>
+                    <h1>Commerce OS para operar todo o e-commerce em um unico lugar.</h1>
+                </div>
+                <nav class="topbar-nav">
+                    <a href="#catalogo">Catalogo</a>
+                    <a href="#operacao">Operacoes</a>
+                    <a href="#servicos">Servicos</a>
+                </nav>
+            </header>
+
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">Experiencia unificada</p>
+                    <p class="lead">
+                        Ao abrir o frontend, os microsservicos sobem automaticamente e a operacao fica pronta
+                        para cadastrar produtos, clientes, estoque, pedidos e pagamentos sem trocar de tela.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button-link primary" href="#operacao">Abrir central de operacoes</a>
+                        <form action="/actions/demo" method="post">
+                            <button class="secondary" type="submit">Executar fluxo demo</button>
+                        </form>
+                    </div>
+                    <div class="hero-inline">
+                        <span class="status-pill {% if stats.all_services_running %}is-live{% else %}is-warning{% endif %}">
+                            {% if stats.all_services_running %}
+                            Todos os servicos online
+                            {% else %}
+                            {{ stats.running_services }}/{{ stats.total_services }} servicos online
+                            {% endif %}
+                        </span>
+                        <span class="hero-note">Atualizado as {{ updated_at }}</span>
+                    </div>
+                </div>
+
+                <aside class="hero-board">
+                    <div class="board-card accent">
+                        <span class="board-label">Infraestrutura</span>
+                        <strong>{{ stats.running_services }}/{{ stats.total_services }}</strong>
+                        <p>microsservicos respondendo agora</p>
+                    </div>
+                    <div class="board-card">
+                        <span class="board-label">Catalogo</span>
+                        <strong>{{ stats.total_products }}</strong>
+                        <p>produtos detectados no product-service</p>
+                    </div>
+                    <div class="board-card">
+                        <span class="board-label">Clientes</span>
+                        <strong>{{ stats.total_users }}</strong>
+                        <p>usuarios recentes prontos para compra</p>
+                    </div>
+                    <div class="board-card subtle">
+                        <span class="board-label">Controle</span>
+                        <strong>{{ stats.managed_services }}</strong>
+                        <p>servicos gerenciados diretamente pelo frontend</p>
+                    </div>
+                </aside>
+            </section>
+        </section>
+
+        {% if message %}
+        <section class="flash flash-{{ kind }}">
+            <span>{{ message }}</span>
+        </section>
+        {% endif %}
+
+        <section class="stats-ribbon">
+            <article class="metric-card">
+                <span class="metric-label">Categorias em destaque</span>
+                <strong>
+                    {% if stats.featured_categories %}
+                    {{ stats.featured_categories|join(' - ') }}
+                    {% else %}
+                    catalogo aguardando itens
+                    {% endif %}
+                </strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Inicializacao</span>
+                <strong>Automatica ao abrir o painel</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Fluxo completo</span>
+                <strong>produto, usuario, estoque, pedido e pagamento</strong>
+            </article>
+        </section>
+
+        <section class="section-block" id="catalogo">
+            <div class="section-heading split">
+                <div>
+                    <p class="eyebrow">Catalogo vivo</p>
+                    <h2>Vitrine de produtos</h2>
+                </div>
+                <p>Visualizacao dos produtos mais recentes retornados pelo product-service.</p>
+            </div>
+
+            <div class="catalog-grid">
+                {% if products %}
+                    {% for product in products %}
+                    <article class="product-card">
+                        <span class="product-tag">{{ product.category }}</span>
+                        <h3>{{ product.name }}</h3>
+                        <p>{{ product.description }}</p>
+                        <div class="product-footer">
+                            <strong>R$ {{ '%.2f'|format(product.price) }}</strong>
+                            <span>SKU #{{ product.id }}</span>
+                        </div>
+                    </article>
+                    {% endfor %}
+                {% else %}
+                    <article class="empty-state wide">
+                        <h3>Nenhum produto carregado ainda</h3>
+                        <p>Use a central de operacoes para cadastrar o primeiro item do catalogo.</p>
+                    </article>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="section-block commerce-grid" id="operacao">
+            <div class="section-heading split full-span">
+                <div>
+                    <p class="eyebrow">Operacoes comerciais</p>
+                    <h2>Central de cadastros e transacoes</h2>
+                </div>
+                <p>Todas as funcoes atuais continuam aqui, mas organizadas como uma mesa unica de operacao.</p>
+            </div>
+
+            <article class="action-card feature-card">
+                <div class="card-topline">
+                    <span class="card-icon">01</span>
+                    <div>
+                        <h3>Cadastrar produto</h3>
+                        <p>Alimente o catalogo da loja com nome, descricao, preco e categoria.</p>
+                    </div>
+                </div>
+                <form action="/actions/products" method="post" class="stack">
+                    <input type="text" name="name" placeholder="Nome do produto" required>
+                    <input type="text" name="description" placeholder="Descricao" required>
+                    <input type="number" name="price" placeholder="Preco" min="0.01" step="0.01" required>
+                    <input type="text" name="category" placeholder="Categoria" required>
+                    <button type="submit">Salvar produto</button>
+                </form>
+            </article>
+
+            <article class="action-card">
+                <div class="card-topline">
+                    <span class="card-icon">02</span>
+                    <div>
+                        <h3>Cadastrar usuario</h3>
+                        <p>Crie clientes para pedidos, testes e fluxos de compra.</p>
+                    </div>
+                </div>
+                <form action="/actions/users" method="post" class="stack">
+                    <input type="text" name="name" placeholder="Nome" required>
+                    <input type="email" name="email" placeholder="Email" required>
+                    <input type="password" name="password" placeholder="Senha" required>
+                    <button type="submit">Salvar usuario</button>
+                </form>
+            </article>
+
+            <article class="action-card">
+                <div class="card-topline">
+                    <span class="card-icon">03</span>
+                    <div>
+                        <h3>Atualizar estoque</h3>
+                        <p>Sincronize a quantidade disponivel por produto no inventory-service.</p>
+                    </div>
+                </div>
+                <form action="/actions/inventory" method="post" class="stack">
+                    <input type="number" name="product_id" placeholder="ID do produto" min="1" required>
+                    <input type="number" name="quantity" placeholder="Quantidade" min="0" required>
+                    <button type="submit">Atualizar estoque</button>
+                </form>
+            </article>
+
+            <article class="action-card">
+                <div class="card-topline">
+                    <span class="card-icon">04</span>
+                    <div>
+                        <h3>Criar pedido</h3>
+                        <p>Dispare o fluxo orquestrado de compra com usuario, item e quantidade.</p>
+                    </div>
+                </div>
+                <form action="/actions/orders" method="post" class="stack">
+                    <input type="number" name="user_id" placeholder="ID do usuario" min="1" required>
+                    <input type="number" name="product_id" placeholder="ID do produto" min="1" required>
+                    <input type="number" name="quantity" placeholder="Quantidade" min="1" required>
+                    <button type="submit">Criar pedido</button>
+                </form>
+            </article>
+
+            <article class="action-card">
+                <div class="card-topline">
+                    <span class="card-icon">05</span>
+                    <div>
+                        <h3>Pagamento manual</h3>
+                        <p>Envie cobrancas diretamente ao payment-service quando quiser testar isoladamente.</p>
+                    </div>
+                </div>
+                <form action="/actions/payments" method="post" class="stack">
+                    <input type="number" name="order_id" placeholder="ID do pedido" min="1" required>
+                    <input type="number" name="amount" placeholder="Valor" min="0.01" step="0.01" required>
+                    <button type="submit">Processar pagamento</button>
+                </form>
+            </article>
+
+            <article class="action-card spotlight-card">
+                <div class="card-topline">
+                    <span class="card-icon">06</span>
+                    <div>
+                        <h3>Fluxo inteligente</h3>
+                        <p>Cria produto, usuario, estoque e pedido automaticamente para validar a jornada completa.</p>
+                    </div>
+                </div>
+                <form action="/actions/demo" method="post" class="stack compact">
+                    <button class="secondary wide-button" type="submit">Rodar fluxo demo completo</button>
+                </form>
+                <div class="spotlight-copy">
+                    <span>Inclui pagamento automatico pelo order-service.</span>
+                    <span>Ideal para validacao rapida da arquitetura.</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="section-block audience-grid">
+            <article class="panel-card">
+                <div class="section-heading split">
+                    <div>
+                        <p class="eyebrow">Clientes</p>
+                        <h2>Usuarios recentes</h2>
+                    </div>
+                    <p>Base carregada a partir do user-service.</p>
+                </div>
+                <div class="list-stack">
+                    {% if users %}
+                        {% for user in users %}
+                        <div class="list-item">
+                            <div>
+                                <strong>#{{ user.id }} {{ user.name }}</strong>
+                                <span>{{ user.email }}</span>
+                            </div>
+                            <span class="mini-pill">cliente</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="empty">Nenhum usuario disponivel no momento.</p>
+                    {% endif %}
+                </div>
+            </article>
+
+            <article class="panel-card" id="servicos">
+                <div class="section-heading split">
+                    <div>
+                        <p class="eyebrow">Operacao tecnica</p>
+                        <h2>Saude dos microsservicos</h2>
+                    </div>
+                    <p>Os servicos iniciam automaticamente, mas os controles continuam disponiveis.</p>
+                </div>
+
+                <div class="service-grid">
+                    {% for service in services %}
+                    <article class="service-card {% if service.running %}is-running{% else %}is-stopped{% endif %}">
+                        <div class="service-topline">
+                            <h3>{{ service.name }}</h3>
+                            <span class="badge {% if service.running %}is-running{% else %}is-stopped{% endif %}">
+                                {% if service.running %}online{% else %}offline{% endif %}
+                            </span>
+                        </div>
+                        <p class="service-meta">Porta {{ service.port }} - pasta {{ service.path }}</p>
+                        <p class="service-subtle">
+                            {% if service.managed %}
+                            Controlado por este frontend{% if service.pid %} - PID {{ service.pid }}{% endif %}
+                            {% else %}
+                            {% if service.running %}Ativo externamente{% else %}Aguardando inicializacao{% endif %}
+                            {% endif %}
+                        </p>
+                        <div class="service-actions">
+                            <form action="/services/{{ service.name }}/start" method="post">
+                                <button type="submit">Reiniciar</button>
+                            </form>
+                            <form action="/services/{{ service.name }}/stop" method="post">
+                                <button type="submit" class="ghost">Parar</button>
+                            </form>
+                        </div>
+                    </article>
+                    {% endfor %}
+                </div>
+
+                <div class="service-footer-actions">
+                    <form action="/services/start-all" method="post">
+                        <button type="submit">Garantir tudo online</button>
+                    </form>
+                    <form action="/services/stop-all" method="post">
+                        <button type="submit" class="ghost">Parar ambiente</button>
+                    </form>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

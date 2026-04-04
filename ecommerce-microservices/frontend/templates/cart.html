@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}NovaMercato | Carrinho{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+    <p class="eyebrow">Carrinho</p>
+    <h1>Revise os itens antes de seguir para o checkout.</h1>
+</section>
+
+<section class="cart-layout">
+    <article class="panel-card">
+        <div class="section-heading">
+            <h2>Itens selecionados</h2>
+        </div>
+
+        {% if cart_items %}
+            <div class="stack-list">
+                {% for item in cart_items %}
+                <div class="cart-row">
+                    <div>
+                        <strong>{{ item.product.name }}</strong>
+                        <span>{{ item.product.category }} - R$ {{ '%.2f'|format(item.product.price) }} por unidade</span>
+                    </div>
+                    <form action="/cart/update" method="post" class="cart-actions">
+                        <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="0">
+                        <button type="submit">Atualizar</button>
+                    </form>
+                    <div class="cart-row__subtotal">R$ {{ '%.2f'|format(item.subtotal) }}</div>
+                    <form action="/cart/remove" method="post">
+                        <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                        <button type="submit" class="ghost-link-button">Remover</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+        <p class="empty-copy">Seu carrinho esta vazio. Volte para a <a href="/">loja</a> e adicione produtos.</p>
+        {% endif %}
+    </article>
+
+    <aside class="summary-card">
+        <p class="eyebrow">Resumo</p>
+        <h2>Total da compra</h2>
+        <strong class="summary-card__total">R$ {{ '%.2f'|format(cart_total) }}</strong>
+        <p>{{ cart_items|length }} item(ns) selecionado(s)</p>
+        <a class="button-link primary wide-link {% if cart_empty %}is-disabled{% endif %}" href="{% if cart_empty %}#{% else %}/checkout{% endif %}">Ir para pagamento</a>
+    </aside>
+</section>
+{% endblock %}

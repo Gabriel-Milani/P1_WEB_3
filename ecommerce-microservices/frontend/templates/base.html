@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NovaMercato{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/store.css') }}">
+</head>
+<body>
+    <div class="site-shell">
+        <header class="site-header">
+            <a class="brand" href="/">
+                <span class="brand-mark">N</span>
+                <div>
+                    <strong>NovaMercato</strong>
+                    <span>Experiencia de compra completa</span>
+                </div>
+            </a>
+
+            <nav class="site-nav">
+                <a href="/">Loja</a>
+                <a href="/admin/products">Cadastro de produtos</a>
+                <a href="/cart">Carrinho <span class="nav-badge">{{ cart_count }}</span></a>
+                {% if is_authenticated and current_user %}
+                <span class="user-chip">Ola, {{ current_user.name }}</span>
+                <form action="/account/logout" method="post" class="inline-form">
+                    <button type="submit" class="ghost-link-button">Sair</button>
+                </form>
+                {% else %}
+                <a href="/account">Entrar</a>
+                {% endif %}
+            </nav>
+        </header>
+
+        {% if message %}
+        <section class="flash flash-{{ kind }}">
+            <span>{{ message }}</span>
+        </section>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
