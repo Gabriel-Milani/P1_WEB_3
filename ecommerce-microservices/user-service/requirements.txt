@@ -1,3 +1,1 @@
-fastapi
-uvicorn
-email-validator
+-r ../requirements.txt

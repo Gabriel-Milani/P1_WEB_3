@@ -1,34 +1,43 @@
 # E-commerce com Microsservicos
 
-Projeto academico simples para demonstrar arquitetura de microsservicos aplicada a um e-commerce usando Python, FastAPI, SQLite e comunicacao via HTTP REST.
+Desenvolvido com Python, FastAPI, SQLite, HTML e CSS.
 
-O sistema possui cinco servicos independentes, cada um com sua propria persistencia isolada em SQLite:
+O sistema foi dividido em cinco servicos independentes, cada um com responsabilidade propria, comunicacao via API REST e persistencia isolada.
 
-- `product-service`: cadastro e consulta de produtos
-- `user-service`: cadastro e consulta de usuarios
-- `inventory-service`: controle de estoque por produto
-- `payment-service`: simulacao de pagamento
-- `order-service`: orquestracao da criacao de pedidos
+## Descricao dos servicos
+
+- `product-service`: responsavel pelo cadastro e consulta de produtos.
+- `user-service`: responsavel pelo cadastro e consulta de usuarios.
+- `inventory-service`: responsavel pelo controle de estoque por produto.
+- `payment-service`: responsavel pelo processamento e validacao de pagamentos.
+- `order-service`: responsavel pela criacao e orquestracao de pedidos.
 
 ## Portas utilizadas
 
-- Product Service: `8001`
-- User Service: `8002`
-- Order Service: `8003`
-- Inventory Service: `8004`
-- Payment Service: `8005`
+- `frontend`: `8010`
+- `product-service`: `8001`
+- `user-service`: `8002`
+- `order-service`: `8003`
+- `inventory-service`: `8004`
+- `payment-service`: `8005`
 
 ## Pre-requisitos
 
 - Python 3 instalado
 - `pip` disponivel no terminal
-- Postman (opcional, para importar a colecao)
+- Postman ou Insomnia (opcional, para testar a colecao)
 
 ## Estrutura do projeto
 
 ```text
 ecommerce-microservices/
   README.md
+  requirements.txt
+  frontend/
+    main.py
+    requirements.txt
+    templates/
+    static/
   product-service/
     main.py
     requirements.txt
@@ -50,124 +59,146 @@ ecommerce-microservices/
 
 ## Instalacao das dependencias
 
-Abra um terminal para cada servico e execute os comandos abaixo.
-
-### Product Service
+Execute na raiz do projeto:
 
 ```bash
-cd product-service
-pip install -r requirements.txt
+cd ecommerce-microservices
+python -m pip install -r requirements.txt
 ```
 
-### User Service
+## Formas de execucao
+
+### Opcao 1: iniciar pela interface web
+
+Essa opcao inicia o frontend e sobe automaticamente todos os microsservicos.
 
 ```bash
-cd user-service
-pip install -r requirements.txt
+cd frontend
+python main.py
 ```
 
-### Inventory Service
+Abra no navegador:
+
+```text
+http://127.0.0.1:8010
+```
+
+### Opcao 2: iniciar apenas o frontend
 
 ```bash
-cd inventory-service
-pip install -r requirements.txt
+cd frontend
+python main.py --frontend-only
 ```
 
-### Payment Service
+### Opcao 3: iniciar cada servico manualmente
 
-```bash
-cd payment-service
-pip install -r requirements.txt
-```
+Abra um terminal para cada servico e execute os comandos abaixo dentro da pasta correspondente.
 
-### Order Service
-
-```bash
-cd order-service
-pip install -r requirements.txt
-```
-
-## Ordem recomendada de inicializacao
-
-Inicie os servicos nesta ordem:
-
-1. `product-service`
-2. `user-service`
-3. `inventory-service`
-4. `payment-service`
-5. `order-service`
-
-## Comandos para rodar cada servico
-
-Execute cada comando em um terminal separado, dentro da pasta correspondente.
-
-### Product Service
+#### Product Service
 
 ```bash
 uvicorn main:app --reload --port 8001
 ```
 
-### User Service
+#### User Service
 
 ```bash
 uvicorn main:app --reload --port 8002
 ```
 
-### Inventory Service
+#### Inventory Service
 
 ```bash
 uvicorn main:app --reload --port 8004
 ```
 
-### Payment Service
+#### Payment Service
 
 ```bash
 uvicorn main:app --reload --port 8005
 ```
 
-### Order Service
+#### Order Service
 
 ```bash
 uvicorn main:app --reload --port 8003
 ```
 
-## Como importar a colecao do Postman
+## Funcionalidades disponiveis
 
-1. Abra o Postman
-2. Clique em `Import`
-3. Selecione o arquivo `postman/ecommerce_microservices_collection.json`
-4. Execute as requisicoes na ordem sugerida nas pastas da colecao
+- cadastro de produto
+- criacao de usuario
+- atualizacao de estoque
+- criacao de pedido
+- processamento de pagamento
+- consulta do status final do pedido
+- fluxo completo de compra pela interface web
 
-## Como reproduzir o cenario de sucesso
+## Colecao de requisicoes
 
-1. Inicie os cinco servicos
-2. Na colecao Postman, abra a pasta `Fluxo Completo`
-3. Execute as requisicoes do grupo `Cenario 1 - Sucesso` nesta ordem:
-   - `Cadastrar Produto`
-   - `Cadastrar Usuario`
-   - `Configurar Estoque Suficiente`
-   - `Consultar Estoque`
-   - `Criar Pedido`
-   - `Consultar Pedido Final`
-4. Resultado esperado:
-   - pedido criado com status `PAGO`
-   - estoque reduzido apos o pagamento
+O projeto possui uma colecao em:
 
-## Como reproduzir o cenario de falha
+[`postman/ecommerce_microservices_collection.json`](C:/P1_WEB_3/ecommerce-microservices/postman/ecommerce_microservices_collection.json)
 
-1. Inicie os cinco servicos
-2. Na colecao Postman, abra a pasta `Fluxo Completo`
-3. Execute as requisicoes do grupo `Cenario 2 - Falha Controlada` nesta ordem:
-   - `Configurar Estoque Insuficiente`
-   - `Tentar Criar Pedido Sem Estoque`
-4. Resultado esperado:
-   - retorno HTTP `400`
-   - mensagem informando `Estoque insuficiente`
+Essa colecao contem, no minimo:
 
-## Observacoes importantes
+- criacao de produto
+- criacao de usuario
+- criacao de pedido
+- processamento de pagamento
+- consulta de status do pedido
+- fluxo completo com sucesso
+- fluxo de falha por estoque insuficiente
 
-- Cada servico possui seu proprio arquivo SQLite
-- Cada servico possui armazenamento isolado
-- Os arquivos `.db` sao criados automaticamente na pasta de cada servico
-- Nenhum servico acessa diretamente os dados de outro
-- Toda integracao entre servicos acontece via HTTP REST
+## Como importar a colecao no Postman
+
+1. Abra o Postman.
+2. Clique em `Import`.
+3. Selecione o arquivo `postman/ecommerce_microservices_collection.json`.
+4. Execute as requisicoes conforme a sequencia desejada.
+
+## Evidencia obrigatoria de funcionamento
+
+### Fluxo completo com sucesso
+
+1. Inicie os servicos.
+2. Abra a pasta `Fluxo Completo` na colecao.
+3. Execute:
+4. `Cadastrar Produto`
+5. `Cadastrar Usuario`
+6. `Configurar Estoque Suficiente`
+7. `Consultar Estoque`
+8. `Criar Pedido`
+9. `Consultar Pedido Final`
+
+Resultado esperado:
+
+- pedido final com status `PAGO`
+- estoque atualizado apos a compra
+- confirmacao final do pedido disponivel para consulta
+
+### Fluxo de falha controlada
+
+1. Inicie os servicos.
+2. Abra a pasta `Fluxo Completo` na colecao.
+3. Execute:
+4. `Configurar Estoque Insuficiente`
+5. `Tentar Criar Pedido Sem Estoque`
+
+Resultado esperado:
+
+- retorno HTTP `400`
+- mensagem de erro indicando `Estoque insuficiente`
+
+## Requisitos tecnicos atendidos
+
+- comunicacao entre servicos via API REST
+- separacao de responsabilidades entre os servicos
+- persistencia isolada por servico
+- ausencia de acesso direto ao banco de dados de outro servico
+
+## Observacoes finais
+
+- Cada servico possui seu proprio banco SQLite.
+- Os arquivos `.db` sao criados automaticamente na pasta de cada servico.
+- Toda integracao entre servicos ocorre por chamadas HTTP.

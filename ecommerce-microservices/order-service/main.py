@@ -21,9 +21,18 @@ class OrderItemCreate(BaseModel):
     quantity: int = Field(..., gt=0)
 
 
+class PaymentDetails(BaseModel):
+    card_holder: str | None = Field(default=None, min_length=3)
+    card_number: str | None = None
+    expiry_month: int | None = Field(default=None, ge=1, le=12)
+    expiry_year: int | None = Field(default=None, ge=2024, le=2100)
+    cvv: str | None = None
+
+
 class OrderCreate(BaseModel):
     user_id: int
     items: list[OrderItemCreate] = Field(..., min_length=1)
+    payment: PaymentDetails | None = None
 
 
 class OrderItemResponse(BaseModel):
@@ -249,7 +258,11 @@ async def create_order(payload: OrderCreate):
             "POST",
             f"{PAYMENT_SERVICE_URL}/payments",
             "Payment Service",
-            json_body={"order_id": order_id, "amount": round(total_value, 2)},
+            json_body={
+                "order_id": order_id,
+                "amount": round(total_value, 2),
+                **(payload.payment.model_dump() if payload.payment else {}),
+            },
         )
         if payment_response.status_code != status.HTTP_201_CREATED:
             raise build_service_error("Payment Service")
